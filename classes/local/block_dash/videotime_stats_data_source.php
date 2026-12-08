@@ -62,11 +62,12 @@ class videotime_stats_data_source extends abstract_data_source {
 
         $this->add_table(new videotime_table());
 
-        // Dash 2.0 compatibility: Check if course_table exists in dashaddon_courses.
-        if (class_exists('dashaddon_courses\local\dash_framework\structure\course_table')) {
-            $this->add_table(new \dashaddon_courses\local\dash_framework\structure\course_table());
-        } else {
+        // The course table of Dash: in local_dash in Dash 1.x and from Dash 3.0, in the Courses add-on in Dash 2.x.
+        // Dash 3.0 keeps the name of the add-on only as a deprecated alias, so the add-on comes second.
+        if (class_exists(\local_dash\local\dash_framework\structure\course_table::class)) {
             $this->add_table(new \local_dash\local\dash_framework\structure\course_table());
+        } else {
+            $this->add_table(new \dashaddon_courses\local\dash_framework\structure\course_table());
         }
 
         parent::__construct($context);
